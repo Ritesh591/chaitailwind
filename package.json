@@ -1,0 +1,29 @@
+{
+  "name": "chaitailwind",
+  "version": "1.0.0",
+  "description": "A lightweight utility-first CSS engine. Write chai-* class names — JS applies the styles.",
+  "main": "dist/chai.umd.js",
+  "module": "src/chai.js",
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve . -p 3000"
+  },
+  "keywords": [
+    "css",
+    "utility-first",
+    "tailwind",
+    "dom",
+    "javascript",
+    "css-engine",
+    "inline-styles"
+  ],
+  "author": "ChaiTailwind Contributors",
+  "license": "MIT",
+  "files": [
+    "dist/",
+    "src/",
+    "index.html",
+    "examples/",
+    "README.md"
+  ]
+}

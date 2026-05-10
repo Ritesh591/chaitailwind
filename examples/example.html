@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChaiTailwind — Usage Example</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: sans-serif; background: #f8fafc; }
+  </style>
+</head>
+<body>
+
+  <!--
+    ╔══════════════════════════════════════════════════════╗
+    ║          ChaiTailwind — example.html                 ║
+    ║  A clean, annotated showcase of every utility group. ║
+    ╚══════════════════════════════════════════════════════╝
+
+    Just open this file in a browser — no build step needed.
+    The UMD bundle auto-runs and applies all chai-* styles.
+  -->
+
+  <!-- ── Page wrapper ─────────────────────────────────── -->
+  <div class="chai-max-w-3xl chai-mx-auto chai-py-12 chai-px-6">
+
+    <!-- Header -->
+    <header class="chai-mb-10">
+      <h1 class="chai-text-4xl chai-font-extrabold chai-text-slate chai-mb-2">
+        ChaiTailwind Examples
+      </h1>
+      <p class="chai-text-lg chai-text-gray-500 chai-leading-relaxed">
+        Every class below is a <code style="background:#f1f5f9;padding:2px 6px;border-radius:4px;font-size:.85em">chai-*</code>
+        utility applied via JavaScript — no stylesheet involved.
+      </p>
+    </header>
+
+    <!-- ── Spacing ─────────────────────────────────────── -->
+    <section class="chai-mb-8">
+      <h2 class="chai-text-xl chai-font-bold chai-text-gray-700 chai-mb-4">Spacing</h2>
+
+      <!-- padding -->
+      <div class="chai-p-6 chai-bg-blue-100 chai-rounded-lg chai-mb-3">
+        chai-p-6 → padding 24px on all sides
+      </div>
+      <div class="chai-px-8 chai-py-3 chai-bg-indigo chai-text-white chai-rounded-lg chai-mb-3" style="display:inline-block">
+        chai-px-8 chai-py-3 → horizontal 32px, vertical 12px
+      </div>
+      <!-- margin -->
+      <div class="chai-mt-6 chai-mb-2 chai-text-gray-600">↑ chai-mt-6 applied above (24px top margin)</div>
+    </section>
+
+    <!-- ── Colors ──────────────────────────────────────── -->
+    <section class="chai-mb-8">
+      <h2 class="chai-text-xl chai-font-bold chai-text-gray-700 chai-mb-4">Colors</h2>
+      <div style="display:flex; gap:.6rem; flex-wrap:wrap">
+        <div class="chai-p-3 chai-bg-red chai-text-white chai-rounded-md chai-text-sm">bg-red</div>
+        <div class="chai-p-3 chai-bg-green chai-text-white chai-rounded-md chai-text-sm">bg-green</div>
+        <div class="chai-p-3 chai-bg-blue-500 chai-text-white chai-rounded-md chai-text-sm">bg-blue-500</div>
+        <div class="chai-p-3 chai-bg-yellow chai-text-black chai-rounded-md chai-text-sm">bg-yellow</div>
+        <div class="chai-p-3 chai-bg-purple chai-text-white chai-rounded-md chai-text-sm">bg-purple</div>
+        <div class="chai-p-3 chai-bg-pink chai-text-white chai-rounded-md chai-text-sm">bg-pink</div>
+        <div class="chai-p-3 chai-bg-teal chai-text-white chai-rounded-md chai-text-sm">bg-teal</div>
+        <div class="chai-p-3 chai-bg-orange chai-text-white chai-rounded-md chai-text-sm">bg-orange</div>
+        <div class="chai-p-3 chai-bg-gray-100 chai-text-indigo chai-rounded-md chai-text-sm">text-indigo</div>
+        <div class="chai-p-3 chai-bg-gray-800 chai-text-cyan chai-rounded-md chai-text-sm">text-cyan</div>
+      </div>
+    </section>
+
+    <!-- ── Typography ─────────────────────────────────── -->
+    <section class="chai-mb-8">
+      <h2 class="chai-text-xl chai-font-bold chai-text-gray-700 chai-mb-4">Typography</h2>
+      <div class="chai-mb-3">
+        <p class="chai-text-xs chai-text-gray-400">chai-text-xs (12px)</p>
+        <p class="chai-text-sm chai-text-gray-500">chai-text-sm (14px)</p>
+        <p class="chai-text-base chai-text-gray-700">chai-text-base (16px)</p>
+        <p class="chai-text-xl chai-font-semibold chai-text-gray-800">chai-text-xl + font-semibold</p>
+        <p class="chai-text-3xl chai-font-extrabold chai-text-indigo">chai-text-3xl + font-extrabold</p>
+      </div>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap; font-size:.9rem">
+        <span class="chai-italic chai-text-gray-500">chai-italic</span>
+        <span class="chai-text-uppercase chai-font-bold chai-text-purple">chai-text-uppercase</span>
+        <span class="chai-tracking-widest chai-text-gray-400">chai-tracking-widest</span>
+        <span class="chai-leading-loose">chai-leading-loose</span>
+        <span style="text-decoration:underline" class="chai-text-blue-500">chai-text-underline</span>
+      </div>
+    </section>
+
+    <!-- ── Borders ────────────────────────────────────── -->
+    <section class="chai-mb-8">
+      <h2 class="chai-text-xl chai-font-bold chai-text-gray-700 chai-mb-4">Borders &amp; Radius</h2>
+      <div style="display:flex; gap:.75rem; flex-wrap:wrap; align-items:center">
+        <div class="chai-p-4 chai-border chai-border-gray-300 chai-rounded-sm chai-text-sm">rounded-sm</div>
+        <div class="chai-p-4 chai-border chai-border-indigo chai-rounded-md chai-text-sm">rounded-md</div>
+        <div class="chai-p-4 chai-border chai-border-purple chai-rounded-lg chai-text-sm">rounded-lg</div>
+        <div class="chai-p-4 chai-border-2 chai-border-pink chai-rounded-xl chai-text-sm">border-2 rounded-xl</div>
+        <div class="chai-px-5 chai-py-3 chai-bg-indigo chai-text-white chai-rounded-full chai-text-sm">rounded-full</div>
+        <div class="chai-p-4 chai-ring-2 chai-rounded-lg chai-text-sm">ring-2</div>
+      </div>
+    </section>
+
+    <!-- ── Layout ─────────────────────────────────────── -->
+    <section class="chai-mb-8">
+      <h2 class="chai-text-xl chai-font-bold chai-text-gray-700 chai-mb-4">Layout (Flex &amp; Grid)</h2>
+
+      <!-- Flex row -->
+      <div class="chai-flex chai-items-center chai-justify-between chai-gap-4 chai-p-4 chai-bg-blue-100 chai-rounded-lg chai-mb-4">
+        <div class="chai-px-4 chai-py-2 chai-bg-blue-500 chai-text-white chai-rounded-md chai-text-sm">flex 1</div>
+        <div class="chai-px-4 chai-py-2 chai-bg-indigo chai-text-white chai-rounded-md chai-text-sm">flex 2</div>
+        <div class="chai-px-4 chai-py-2 chai-bg-purple chai-text-white chai-rounded-md chai-text-sm">flex 3</div>
+      </div>
+
+      <!-- Flex col -->
+      <div class="chai-flex chai-flex-col chai-gap-2 chai-p-4 chai-bg-gray-100 chai-rounded-lg chai-mb-4">
+        <div class="chai-px-4 chai-py-2 chai-bg-teal chai-text-white chai-rounded-md chai-text-sm">flex-col item 1</div>
+        <div class="chai-px-4 chai-py-2 chai-bg-teal chai-text-white chai-rounded-md chai-text-sm">flex-col item 2</div>
+      </div>
+
+      <!-- Grid -->
+      <div class="chai-gap-3 chai-mb-2" style="display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem">
+        <div class="chai-p-4 chai-bg-indigo chai-text-white chai-rounded-lg chai-text-center chai-font-semibold">1</div>
+        <div class="chai-p-4 chai-bg-purple chai-text-white chai-rounded-lg chai-text-center chai-font-semibold">2</div>
+        <div class="chai-p-4 chai-bg-pink chai-text-white chai-rounded-lg chai-text-center chai-font-semibold">3</div>
+      </div>
+      <p class="chai-text-sm chai-text-gray-400">chai-gap-3 on a 3-column grid</p>
+    </section>
+
+    <!-- ── Effects ────────────────────────────────────── -->
+    <section class="chai-mb-8">
+      <h2 class="chai-text-xl chai-font-bold chai-text-gray-700 chai-mb-4">Effects</h2>
+      <div style="display:flex; gap:.75rem; flex-wrap:wrap; align-items:center">
+        <div class="chai-p-4 chai-bg-indigo chai-text-white chai-rounded-lg chai-shadow-sm chai-text-sm">shadow-sm</div>
+        <div class="chai-p-4 chai-bg-indigo chai-text-white chai-rounded-lg chai-shadow-md chai-text-sm">shadow-md</div>
+        <div class="chai-p-4 chai-bg-indigo chai-text-white chai-rounded-lg chai-shadow-xl chai-text-sm">shadow-xl</div>
+        <div class="chai-p-4 chai-bg-purple chai-text-white chai-rounded-lg chai-opacity-60 chai-text-sm">opacity-60</div>
+        <div class="chai-p-4 chai-bg-pink chai-text-white chai-rounded-lg chai-cursor-pointer chai-text-sm" style="transition:transform .15s" onmouseover="this.style.transform='scale(1.07)'" onmouseout="this.style.transform=''">cursor-pointer ↗</div>
+      </div>
+    </section>
+
+    <!-- ── Composed component ─────────────────────────── -->
+    <section class="chai-mb-8">
+      <h2 class="chai-text-xl chai-font-bold chai-text-gray-700 chai-mb-4">Composed Card</h2>
+      <div class="chai-p-6 chai-bg-white chai-rounded-2xl chai-shadow-lg chai-flex chai-gap-4">
+        <div class="chai-w-12 chai-h-12 chai-bg-indigo chai-rounded-xl chai-flex-shrink-0" style="display:grid;place-items:center;font-size:1.5rem;border-radius:.75rem">🚀</div>
+        <div>
+          <h3 class="chai-text-lg chai-font-bold chai-text-gray-800 chai-mb-1">Launch Feature</h3>
+          <p class="chai-text-sm chai-text-gray-500 chai-leading-relaxed">Built entirely with <span class="chai-font-semibold chai-text-indigo">chai-*</span> utility classes — no custom CSS written.</p>
+          <div class="chai-flex chai-gap-2 chai-mt-3">
+            <span class="chai-px-3 chai-py-1 chai-bg-blue-100 chai-text-blue-500 chai-rounded-full chai-text-xs chai-font-semibold">Utility-First</span>
+            <span class="chai-px-3 chai-py-1 chai-bg-purple chai-text-white chai-rounded-full chai-text-xs chai-font-semibold">No Build Step</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="chai-text-center chai-text-sm chai-text-gray-400 chai-pt-6" style="border-top:1px solid #e5e7eb">
+      ChaiTailwind — Utility-First CSS, Powered by JavaScript ☕
+    </footer>
+  </div>
+
+  <!-- Load the UMD bundle from parent directory -->
+  <script src="../dist/chai.umd.js"></script>
+</body>
+</html>

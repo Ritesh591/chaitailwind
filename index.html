@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChaiTailwind — Utility-First CSS Engine</title>
+  <meta name="description" content="ChaiTailwind: write chai-* class names and let JavaScript apply the styles." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #0f172a; color: #f1f5f9; min-height: 100vh; }
+    .demo-label { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: #94a3b8; margin-top: 6px; display: block; }
+    .sec { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #6366f1; margin-bottom: 1.5rem; }
+    .glass { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 1rem; padding: 1.75rem; margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<header style="display:flex; flex-direction:column; align-items:center; padding:4rem 1.5rem 3rem; text-align:center">
+  <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1.5rem">
+    <div class="chai-w-10 chai-h-10 chai-bg-indigo chai-rounded-xl chai-shadow-lg" style="display:grid; place-items:center; font-size:1.3rem">☕</div>
+    <span class="chai-font-bold chai-text-2xl">ChaiTailwind</span>
+  </div>
+  <h1 class="chai-text-4xl chai-font-extrabold chai-mb-4" style="line-height:1.2; max-width:640px">
+    Utility-First CSS,
+    <span style="background:linear-gradient(135deg,#6366f1,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Powered by JS</span>
+  </h1>
+  <p class="chai-text-lg chai-leading-relaxed chai-mb-8" style="max-width:500px; color:#94a3b8">
+    Write <code style="color:#a5b4fc;font-family:monospace">chai-*</code> class names — the engine scans, parses, and applies inline styles. No build step needed.
+  </p>
+  <div style="display:flex; gap:1rem">
+    <a href="#demo" class="chai-px-6 chai-py-3 chai-rounded-lg chai-font-semibold chai-shadow-lg" style="background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;text-decoration:none">View Demo ↓</a>
+    <a href="examples/example.html" class="chai-px-6 chai-py-3 chai-rounded-lg chai-font-semibold" style="border:1px solid rgba(255,255,255,0.15);color:#e2e8f0;text-decoration:none">Example File</a>
+  </div>
+</header>
+
+<!-- HOW IT WORKS -->
+<section style="max-width:860px; margin:0 auto; padding:0 1.5rem 4rem">
+  <p class="sec">How it works</p>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem">
+    <div class="glass"><div class="chai-text-3xl chai-mb-3">🏷️</div><h3 class="chai-font-bold chai-text-lg chai-mb-2">1. Write Classes</h3><p style="color:#94a3b8;font-size:.9rem">Add <code style="color:#a5b4fc;font-family:monospace">chai-*</code> utility classes to any HTML element.</p></div>
+    <div class="glass"><div class="chai-text-3xl chai-mb-3">🔍</div><h3 class="chai-font-bold chai-text-lg chai-mb-2">2. DOM Scan</h3><p style="color:#94a3b8;font-size:.9rem">On load the engine traverses the DOM and collects every chai-* class name.</p></div>
+    <div class="glass"><div class="chai-text-3xl chai-mb-3">⚡</div><h3 class="chai-font-bold chai-text-lg chai-mb-2">3. Styles Applied</h3><p style="color:#94a3b8;font-size:.9rem">Each class is parsed and converted to inline CSS. MutationObserver handles dynamic nodes.</p></div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<main id="demo" style="max-width:860px; margin:0 auto; padding:0 1.5rem 5rem">
+  <p class="sec">Live Demos</p>
+
+  <!-- Spacing -->
+  <div class="glass">
+    <h2 class="chai-font-semibold chai-mb-4" style="color:#a5b4fc">📐 Spacing</h2>
+    <div style="display:flex; gap:1rem; flex-wrap:wrap; align-items:flex-end">
+      <div><div class="chai-p-1 chai-bg-indigo chai-rounded" style="display:inline-block">p-1</div><span class="demo-label">chai-p-1</span></div>
+      <div><div class="chai-p-4 chai-bg-purple chai-rounded" style="display:inline-block">p-4</div><span class="demo-label">chai-p-4</span></div>
+      <div><div class="chai-px-8 chai-py-2 chai-bg-pink chai-rounded" style="display:inline-block">px-8 py-2</div><span class="demo-label">chai-px-8 chai-py-2</span></div>
+      <div><div class="chai-mt-6 chai-p-3 chai-bg-cyan chai-rounded" style="display:inline-block">mt-6</div><span class="demo-label">chai-mt-6</span></div>
+    </div>
+  </div>
+
+  <!-- Colors -->
+  <div class="glass">
+    <h2 class="chai-font-semibold chai-mb-4" style="color:#a5b4fc">🎨 Colors</h2>
+    <div style="display:flex; gap:.6rem; flex-wrap:wrap">
+      <div class="chai-p-3 chai-bg-red chai-text-white chai-rounded-md chai-text-sm">bg-red</div>
+      <div class="chai-p-3 chai-bg-blue-500 chai-text-white chai-rounded-md chai-text-sm">bg-blue-500</div>
+      <div class="chai-p-3 chai-bg-green chai-text-white chai-rounded-md chai-text-sm">bg-green</div>
+      <div class="chai-p-3 chai-bg-yellow chai-text-black chai-rounded-md chai-text-sm">bg-yellow</div>
+      <div class="chai-p-3 chai-bg-purple chai-text-white chai-rounded-md chai-text-sm">bg-purple</div>
+      <div class="chai-p-3 chai-bg-pink chai-text-white chai-rounded-md chai-text-sm">bg-pink</div>
+      <div class="chai-p-3 chai-bg-teal chai-text-white chai-rounded-md chai-text-sm">bg-teal</div>
+      <div class="chai-p-3 chai-bg-orange chai-text-white chai-rounded-md chai-text-sm">bg-orange</div>
+      <div class="chai-p-3 chai-bg-indigo chai-text-white chai-rounded-md chai-text-sm">bg-indigo</div>
+      <div class="chai-p-3 chai-bg-gray-700 chai-rounded-md chai-text-sm"><span class="chai-text-cyan">text-cyan</span></div>
+      <div class="chai-p-3 chai-bg-gray-700 chai-rounded-md chai-text-sm"><span class="chai-text-pink">text-pink</span></div>
+    </div>
+  </div>
+
+  <!-- Typography -->
+  <div class="glass">
+    <h2 class="chai-font-semibold chai-mb-4" style="color:#a5b4fc">✍️ Typography</h2>
+    <div class="chai-mb-3">
+      <span class="chai-text-xs chai-text-gray-400">xs </span>
+      <span class="chai-text-sm chai-text-gray-300">sm </span>
+      <span class="chai-text-base">base </span>
+      <span class="chai-text-lg chai-font-medium">lg </span>
+      <span class="chai-text-xl chai-font-semibold">xl </span>
+      <span class="chai-text-2xl chai-font-bold">2xl </span>
+      <span class="chai-text-3xl chai-font-extrabold">3xl</span>
+    </div>
+    <div style="display:flex; gap:1rem; flex-wrap:wrap; font-size:.9rem">
+      <span class="chai-font-thin">thin</span>
+      <span class="chai-font-light">light</span>
+      <span class="chai-font-normal">normal</span>
+      <span class="chai-font-medium">medium</span>
+      <span class="chai-font-semibold">semibold</span>
+      <span class="chai-font-bold">bold</span>
+      <span class="chai-font-extrabold">extrabold</span>
+    </div>
+    <div style="display:flex; gap:1rem; flex-wrap:wrap; font-size:.9rem; margin-top:.75rem">
+      <span class="chai-italic chai-text-gray-300">italic</span>
+      <span class="chai-text-uppercase chai-text-indigo">uppercase</span>
+      <span class="chai-tracking-widest chai-text-gray-400">tracking-widest</span>
+      <span class="chai-leading-loose">leading-loose</span>
+    </div>
+  </div>
+
+  <!-- Borders -->
+  <div class="glass">
+    <h2 class="chai-font-semibold chai-mb-4" style="color:#a5b4fc">🔲 Borders &amp; Radius</h2>
+    <div style="display:flex; gap:.75rem; flex-wrap:wrap; align-items:center">
+      <div class="chai-p-4 chai-border chai-border-gray-400 chai-rounded-sm chai-text-sm">rounded-sm</div>
+      <div class="chai-p-4 chai-border chai-border-indigo chai-rounded-md chai-text-sm">rounded-md</div>
+      <div class="chai-p-4 chai-border chai-border-purple chai-rounded-lg chai-text-sm">rounded-lg</div>
+      <div class="chai-p-4 chai-border chai-border-pink chai-rounded-xl chai-text-sm">rounded-xl</div>
+      <div class="chai-px-5 chai-py-3 chai-bg-indigo chai-text-white chai-rounded-full chai-text-sm">rounded-full</div>
+      <div class="chai-p-4 chai-border-2 chai-border-cyan chai-rounded-lg chai-text-sm">border-2</div>
+      <div class="chai-p-4 chai-ring-2 chai-rounded-lg chai-text-sm">ring-2</div>
+    </div>
+  </div>
+
+  <!-- Flexbox & Grid -->
+  <div class="glass">
+    <h2 class="chai-font-semibold chai-mb-4" style="color:#a5b4fc">📦 Flex &amp; Grid</h2>
+    <div class="chai-flex chai-items-center chai-justify-between chai-gap-3 chai-p-4 chai-rounded-lg chai-mb-2" style="background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.25)">
+      <div class="chai-px-4 chai-py-2 chai-bg-indigo chai-rounded-md chai-text-sm">item 1</div>
+      <div class="chai-px-4 chai-py-2 chai-bg-purple chai-rounded-md chai-text-sm">item 2</div>
+      <div class="chai-px-4 chai-py-2 chai-bg-pink chai-rounded-md chai-text-sm">item 3</div>
+    </div>
+    <span class="demo-label">chai-flex chai-items-center chai-justify-between chai-gap-3</span>
+    <div class="chai-gap-3 chai-mt-4" style="display:grid; grid-template-columns:repeat(4,1fr); gap:0.75rem">
+      <div class="chai-p-3 chai-bg-indigo chai-rounded-md chai-text-center chai-text-sm">1</div>
+      <div class="chai-p-3 chai-bg-purple chai-rounded-md chai-text-center chai-text-sm">2</div>
+      <div class="chai-p-3 chai-bg-pink chai-rounded-md chai-text-center chai-text-sm">3</div>
+      <div class="chai-p-3 chai-bg-cyan chai-rounded-md chai-text-center chai-text-sm">4</div>
+    </div>
+    <span class="demo-label">chai-grid + chai-gap-3</span>
+  </div>
+
+  <!-- Effects -->
+  <div class="glass">
+    <h2 class="chai-font-semibold chai-mb-4" style="color:#a5b4fc">✨ Effects</h2>
+    <div style="display:flex; gap:.75rem; flex-wrap:wrap; align-items:center">
+      <div class="chai-p-4 chai-bg-indigo chai-rounded-lg chai-shadow-sm chai-text-sm">shadow-sm</div>
+      <div class="chai-p-4 chai-bg-indigo chai-rounded-lg chai-shadow-md chai-text-sm">shadow-md</div>
+      <div class="chai-p-4 chai-bg-indigo chai-rounded-lg chai-shadow-lg chai-text-sm">shadow-lg</div>
+      <div class="chai-p-4 chai-bg-indigo chai-rounded-lg chai-shadow-xl chai-text-sm">shadow-xl</div>
+      <div class="chai-p-4 chai-bg-purple chai-rounded-lg chai-opacity-70 chai-text-sm">opacity-70</div>
+      <div class="chai-p-4 chai-bg-pink chai-rounded-lg chai-opacity-40 chai-text-sm">opacity-40</div>
+      <div class="chai-p-3 chai-bg-gray-700 chai-rounded-lg chai-cursor-pointer chai-text-sm" style="transition:transform .15s" onmouseover="this.style.transform='scale(1.07)'" onmouseout="this.style.transform=''">hover me</div>
+    </div>
+  </div>
+
+  <!-- Code snippet -->
+  <div class="glass">
+    <h2 class="chai-font-semibold chai-mb-4" style="color:#a5b4fc">💻 Quick Start</h2>
+    <pre style="background:#020617;border-radius:.75rem;padding:1.5rem;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:.8rem;line-height:1.7;color:#e2e8f0"><code><span style="color:#6366f1">&lt;!-- Drop in the UMD bundle --&gt;</span>
+&lt;<span style="color:#f472b6">script</span> src=<span style="color:#86efac">"dist/chai.umd.js"</span>&gt;&lt;/<span style="color:#f472b6">script</span>&gt;
+
+<span style="color:#6366f1">&lt;!-- Then use chai-* classes --&gt;</span>
+&lt;<span style="color:#f472b6">div</span> class=<span style="color:#86efac">"chai-flex chai-p-6 chai-bg-indigo chai-rounded-xl chai-shadow-lg"</span>&gt;
+  &lt;<span style="color:#f472b6">h1</span> class=<span style="color:#86efac">"chai-text-2xl chai-font-bold chai-text-white"</span>&gt;Hello!&lt;/<span style="color:#f472b6">h1</span>&gt;
+&lt;/<span style="color:#f472b6">div</span>&gt;</code></pre>
+  </div>
+</main>
+
+<footer style="text-align:center;padding:2rem;color:#475569;font-size:.85rem;border-top:1px solid rgba(255,255,255,0.06)">
+  Built with ☕ ChaiTailwind — Utility-First CSS, Powered by JavaScript
+</footer>
+
+<script src="dist/chai.umd.js"></script>
+</body>
+</html>
